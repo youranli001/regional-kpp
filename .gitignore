@@ -5,7 +5,6 @@ official/
 vendor/
 
 # Local project notes.
-README.md
 AGENTS.md
 
 # Python environments and generated files.
