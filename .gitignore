@@ -1,0 +1,18 @@
+# Local data and downloaded upstream repositories.
+data/
+code/gotm/
+official/
+vendor/
+
+# Local project notes.
+README.md
+AGENTS.md
+
+# Python environments and generated files.
+.venv/
+.venv-data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+build/

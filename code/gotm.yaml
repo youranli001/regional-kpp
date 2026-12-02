@@ -1,0 +1,93 @@
+# Project adaptation; ../official/entrainment/gotm_cvmix.yaml stays unchanged.
+# https://github.com/gotm-model/cases/blob/caa8a1d67da4d0bfa7ad7e50b5a1b409c935b0aa/entrainment/gotm_cvmix.yaml
+# The Python writer fills in location, dates, dt, and the grid size.
+version: 7
+title: Regional KPP reference
+location:
+  name: regional_column
+  latitude: 45.0
+  longitude: -150.0
+  depth: 500.0
+time:
+  start: 2016-11-01 00:00:00
+  stop: 2016-11-30 23:00:00
+  dt: 600.0
+  cnpar: 1.0
+grid:
+  nlev: 60
+  method: file_h
+  file: grid.dat
+  fixed_grid: true
+
+# GOTM converts these GLORYS profile conventions to TEOS-10 internally.
+temperature:
+  method: file
+  file: temperature.dat
+  type: potential
+  relax: {tau: 1.0e+30, tau_s: 1.0e+30, tau_b: 1.0e+30}
+salinity:
+  method: file
+  file: salinity.dat
+  type: practical
+  relax: {tau: 1.0e+30, tau_s: 1.0e+30, tau_b: 1.0e+30}
+equation_of_state:
+  method: full_TEOS-10
+  rho0: 1027.0
+physical_constants:
+  rotation_period: 86164.0
+  avmolu: 1.3e-6
+  avmolt: 1.4e-7
+  avmols: 1.1e-9
+
+# ERA5 stress is in Pa. Heat and net P-E are positive into the ocean.
+surface:
+  fluxes:
+    method: 'off'
+    tx: {method: file, file: forcing.dat, column: 1}
+    ty: {method: file, file: forcing.dat, column: 2}
+    heat: {method: file, file: forcing.dat, column: 4}
+  swr: {method: file, file: forcing.dat, column: 3, type: 1}
+  albedo: {method: constant, constant_value: 0.0}
+  precip: {method: file, file: forcing.dat, column: 5}
+  calc_evaporation: false
+bottom:
+  calc_bottom_stress: false
+velocities:
+  u: {method: constant, constant_value: 0.0}
+  v: {method: constant, constant_value: 0.0}
+  relax: {tau: 1.0e+30, ramp: 1.0e+30}
+
+# Keep the existing regional surface/interior KPP configuration.
+turbulence:
+  turb_method: cvmix
+cvmix:
+  surface_layer: {use: true, langmuir_method: none}
+  bottom_layer: {use: false}
+  interior:
+    use: true
+    background: {use: true, viscosity: 1.0e-4, diffusivity: 1.0e-5}
+    shear: {use: true, mix_scheme: kpp}
+    convection: {use: false}
+
+# Instantaneous native fields, including the initial record and every step.
+output:
+  reference:
+    time_unit: dt
+    time_step: 1
+    xtype: double
+    sync_interval: 0
+    variables:
+      - {source: u}
+      - {source: v}
+      - {source: temp}
+      - {source: salt}
+      - {source: temp_p}
+      - {source: salt_p}
+      - {source: h}
+      - {source: num}
+      - {source: tx}
+      - {source: ty}
+      - {source: heat}
+      - {source: I_0}
+      - {source: precip}
+      - {source: cvmix_zsbl}

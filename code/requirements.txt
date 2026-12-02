@@ -1,0 +1,18 @@
+# Project dependency list for the notebook and GOTM input writer.
+numpy
+pandas
+xarray>=2026.9
+scipy
+matplotlib
+torch
+scikit-learn
+netCDF4
+h5netcdf
+dask
+PyYAML
+copernicusmarine
+cdsapi
+jupyterlab
+ipykernel
+nbformat
+nbclient
